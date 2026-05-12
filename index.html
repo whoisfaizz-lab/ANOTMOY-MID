@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUHMS - Anatomy Midterm Worksheet</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+        body { font-family: 'Poppins', sans-serif; }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f8fafc; }
+        ::-webkit-scrollbar-thumb { background: #06b6d4; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #0891b2; }
+
+        /* Smooth Transitions */
+        * { transition: all 0.2s ease-in-out; }
+
+        /* Option Styling */
+        .option-radio:checked + label {
+            background-color: #ecfeff;
+            border-color: #06b6d4;
+            color: #0e7490;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(6, 182, 212, 0.15);
+            transform: translateY(-2px);
+        }
+        .option-radio:checked + label .option-circle {
+            border-color: #06b6d4;
+        }
+        .option-radio:checked + label .inner-circle {
+            display: block !important;
+        }
+        
+        .correct-answer { 
+            background-color: #f0fdf4 !important; 
+            border-color: #22c55e !important; 
+            color: #166534 !important; 
+        }
+        .wrong-answer { 
+            background-color: #fef2f2 !important; 
+            border-color: #ef4444 !important; 
+            color: #991b1b !important; 
+            opacity: 0.7;
+        }
+        
+        .brand-gradient {
+            background: linear-gradient(135deg, #0891b2 0%, #06b6d4 100%);
+        }
+        
+        .glass-header {
+            background: rgba(8, 145, 178, 0.9);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-4px); }
+            100% { transform: translateY(0px); }
+        }
+        .animate-float { animation: float 3s ease-in-out infinite; }
+
+        /* ==========================================
+           PRINT STYLES FOR PDF GENERATION
+           ========================================== */
+        @media print {
+            body { 
+                background: white !important; 
+                color: black !important; 
+                overflow: visible !important;
+            }
+            .ambient-blob, .glass-header, .no-print { 
+                display: none !important; 
+            }
+            #quiz-panel {
+                display: block !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+            .question-card { 
+                page-break-inside: avoid; 
+                border: 1px solid #e2e8f0 !important; 
+                box-shadow: none !important;
+                margin-bottom: 20px !important;
+                background: white !important;
+            }
+            .print-header {
+                display: block !important;
+                border-bottom: 2px solid #0891b2;
+                padding-bottom: 20px;
+                margin-bottom: 30px;
+            }
+            /* Preserve background colors in print */
+            * {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            .correct-answer { background-color: #dcfce7 !important; border: 2px solid #22c55e !important; }
+            .wrong-answer { background-color: #fee2e2 !important; border: 2px solid #ef4444 !important; }
+            .explanation-box { background-color: #f1f5f9 !important; border-left: 4px solid #06b6d4 !important; display: block !important; }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 relative min-h-screen">
+
+    <!-- Ambient Background Blobs -->
+    <div class="ambient-blob fixed top-0 left-0 w-96 h-96 bg-cyan-200/40 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2 pointer-events-none z-0"></div>
+    <div class="ambient-blob fixed bottom-0 right-0 w-[500px] h-[500px] bg-teal-100/40 rounded-full blur-3xl translate-x-1/3 translate-y-1/3 pointer-events-none z-0"></div>
+
+    <!-- Brand Header -->
+    <header class="glass-header text-white shadow-lg shadow-cyan-900/10 sticky top-0 z-50 border-b border-cyan-400/30">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-4">
+                <div class="hidden md:flex bg-white/20 p-2.5 rounded-xl backdrop-blur-md border border-white/30 shadow-inner animate-float">
+                    <i class="fas fa-microscope text-2xl text-yellow-300 drop-shadow-md"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl md:text-2xl font-extrabold tracking-tight uppercase leading-none drop-shadow-sm">
+                        LUHMS <span class="text-yellow-300">EXAMS</span>
+                    </h1>
+                    <div class="flex items-center gap-2 mt-1.5">
+                        <span class="bg-cyan-900/50 text-cyan-50 text-[10px] md:text-xs px-2.5 py-0.5 rounded-md border border-cyan-300/30 uppercase tracking-widest font-semibold">1SEM BS MLT & RT</span>
+                        <span class="text-xs text-cyan-100 hidden sm:inline font-medium tracking-wide">• Anatomy Midterm Worksheet</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hidden Print Header (Only visible in PDF) -->
+    <div class="hidden print-header text-center mt-8">
+        <h1 class="text-3xl font-extrabold text-slate-800 uppercase">Liaquat University of Medical & Health Sciences</h1>
+        <h2 class="text-xl font-bold text-slate-600 mt-2">1st Semester BS MLT & RT - Anatomy Midterm</h2>
+        <div class="flex justify-between mt-6 text-left font-semibold border-t pt-4">
+            <p>Student Name: <span id="print-name" class="font-normal border-b border-slate-400 pb-1 px-4 inline-block min-w-[200px]"></span></p>
+            <p>Roll No: <span id="print-roll" class="font-normal border-b border-slate-400 pb-1 px-4 inline-block min-w-[150px]"></span></p>
+            <p>Score: <span id="print-score" class="font-normal border-b border-slate-400 pb-1 px-4 inline-block min-w-[100px]"></span></p>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-10 max-w-4xl relative z-10">
+        
+        <!-- Registration Panel -->
+        <div id="registration-panel" class="bg-white/80 backdrop-blur-xl rounded-[2rem] shadow-xl shadow-slate-200/50 p-8 md:p-10 mb-8 border border-white relative overflow-hidden">
+            <div class="flex items-center gap-3 mb-2">
+                <i class="fas fa-user-graduate text-3xl text-cyan-500"></i>
+                <h2 class="text-3xl md:text-4xl font-extrabold text-slate-800 tracking-tight">Student Details</h2>
+            </div>
+            <p class="mb-8 text-slate-500 font-medium">Enter your details to begin the Anatomy Midterm Worksheet.</p>
+            
+            <div class="space-y-6 max-w-2xl">
+                <div>
+                    <label class="block text-xs font-bold text-slate-500 mb-2 uppercase tracking-widest ml-1">Full Name</label>
+                    <div class="relative">
+                        <i class="fas fa-user absolute left-5 top-4 text-slate-400"></i>
+                        <input type="text" id="studentName" class="w-full pl-12 pr-4 py-3.5 bg-slate-50 border-2 border-slate-100 rounded-2xl focus:bg-white focus:border-cyan-400 focus:ring-4 focus:ring-cyan-50 focus:outline-none transition-all font-semibold text-slate-700" placeholder="Enter your full name">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-500 mb-2 uppercase tracking-widest ml-1">Roll Number</label>
+                    <div class="relative">
+                        <i class="fas fa-id-card absolute left-5 top-4 text-slate-400"></i>
+                        <input type="text" id="studentRoll" class="w-full pl-12 pr-4 py-3.5 bg-slate-50 border-2 border-slate-100 rounded-2xl focus:bg-white focus:border-cyan-400 focus:ring-4 focus:ring-cyan-50 focus:outline-none transition-all font-semibold text-slate-700" placeholder="e.g. 23MLT01">
+                    </div>
+                </div>
+                <div class="pt-4">
+                    <button onclick="startTest()" class="w-full md:w-auto px-10 brand-gradient hover:shadow-lg hover:shadow-cyan-500/30 text-white font-bold py-4 rounded-2xl transition-all duration-300 transform active:scale-[0.98] flex justify-center items-center gap-3 text-lg">
+                        <span>Start Worksheet</span> <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quiz Panel (Hidden initially) -->
+        <div id="quiz-panel" class="hidden">
+            <!-- Progress Bar -->
+            <div class="w-full bg-white rounded-full h-2 mb-8 sticky top-24 z-40 shadow-sm border border-slate-100 overflow-hidden p-0.5 no-print">
+                <div id="progress-bar" class="brand-gradient h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+
+            <!-- Questions Container -->
+            <div id="questions-container" class="space-y-6">
+                <!-- Questions injected here by JS -->
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="mt-12 pb-16 flex flex-col sm:flex-row items-center justify-center gap-4 no-print">
+                <button id="submit-btn" onclick="submitQuiz()" class="w-full sm:w-1/2 brand-gradient hover:opacity-90 text-white font-bold py-5 rounded-2xl transition-all duration-300 shadow-xl shadow-cyan-900/20 text-xl flex justify-center items-center gap-3 active:scale-[0.98]">
+                    <i class="fas fa-check-circle text-2xl"></i> Submit Answers
+                </button>
+                <button id="pdf-btn" onclick="window.print()" class="hidden w-full sm:w-1/2 bg-slate-800 hover:bg-slate-900 text-cyan-400 font-bold py-5 rounded-2xl transition-all duration-300 shadow-xl shadow-slate-900/20 text-xl flex justify-center items-center gap-3 active:scale-[0.98] border border-slate-700">
+                    <i class="fas fa-file-pdf text-2xl"></i> Save as PDF
+                </button>
+            </div>
+        </div>
+
+        <!-- Result Modal -->
+        <div id="result-modal" class="hidden fixed inset-0 bg-slate-900/80 flex items-center justify-center z-[60] p-4 backdrop-blur-md no-print">
+            <div class="bg-white rounded-[2rem] shadow-2xl max-w-sm w-full p-8 text-center animate-fade-in-up relative overflow-hidden border border-slate-100">
+                <div class="absolute top-0 left-0 w-full h-32 brand-gradient rounded-b-[3rem] opacity-10"></div>
+                <div class="mx-auto w-20 h-20 bg-gradient-to-tr from-cyan-400 to-blue-500 text-white rounded-full flex items-center justify-center mb-4 shadow-lg border-4 border-white relative z-10">
+                    <i class="fas fa-award text-4xl"></i>
+                </div>
+                
+                <h2 class="text-3xl font-extrabold text-slate-800 mb-1 relative z-10">Completed!</h2>
+                <p class="text-cyan-600 font-bold tracking-widest text-xs uppercase mb-8 relative z-10">Anatomy Midterm Worksheet</p>
+                
+                <div class="bg-slate-50 p-6 rounded-3xl border border-slate-100 mb-8 flex justify-around shadow-inner relative z-10">
+                    <div>
+                        <p class="text-xs text-slate-400 uppercase font-black tracking-widest mb-1">Score</p>
+                        <p id="score-display" class="text-3xl font-black text-cyan-700">0</p>
+                    </div>
+                    <div class="w-px bg-slate-200"></div>
+                    <div>
+                        <p class="text-xs text-slate-400 uppercase font-black tracking-widest mb-1">Percentage</p>
+                        <p id="percent-display" class="text-3xl font-black text-teal-600">0%</p>
+                    </div>
+                </div>
+
+                <button onclick="reviewAnswers()" class="w-full brand-gradient hover:opacity-90 text-white font-bold py-4 rounded-2xl transition-all active:scale-[0.98] flex items-center justify-center gap-2 shadow-lg shadow-cyan-500/30 text-lg mb-4 relative z-10">
+                    <i class="fas fa-book-open text-xl"></i> Review Explanations
+                </button>
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+        // ==========================================
+        // ANATOMY MIDTERM MCQs DATA
+        // ==========================================
+        const mcqs = [
+            // Original 20 Questions
+            {
+                q: "A muscle with multiple origin and multipennate arrangement of fibers. Which of the following muscles was observed?",
+                options: ["Deltoid", "Rectus femoris", "Lumbricals", "Interossei"],
+                answer: 0,
+                explanation: "The deltoid muscle is a classic example of a multipennate muscle. This arrangement allows it to pack many short fibers into a given area, generating significant force for shoulder movements."
+            },
+            {
+                q: "Which center of ossification of long bones is present at birth?",
+                options: ["Epiphysis", "Metaphysis", "Diaphysis", "Compact bone", "Spongy bone"],
+                answer: 2,
+                explanation: "The diaphysis (the shaft) is the primary center of ossification and begins forming bone before birth. The epiphysis (secondary center) usually begins ossifying after birth."
+            },
+            {
+                q: "A middle-aged man is walking on the track. Suddenly he falls down & is unable to stand. On examination, he feels severe pain during dorsiflexion & plantar flexion. Dorsiflexion movement occurs at which of the following joints?",
+                options: ["Wrist joint", "Elbow joint", "Knee joint", "Ankle joint", "Shoulder joint"],
+                answer: 3,
+                explanation: "Dorsiflexion (pointing toes up) and plantar flexion (pointing toes down) are specific hinge movements that only occur at the ankle joint."
+            },
+            {
+                q: "A body is divided into right & left unequal halves by which of the following imaginary planes?",
+                options: ["Right median plane", "Left median plane", "Mid-sagittal plane", "Coronal plane", "Parasagittal plane"],
+                answer: 4,
+                explanation: "A mid-sagittal plane divides the body into equal left and right halves. A parasagittal plane runs parallel to the midline, dividing the body into unequal right and left halves."
+            },
+            {
+                q: "The structure situated further away from the median plane is called in a:",
+                options: ["Medial position", "Lateral position", "Anterior position", "Posterior position", "Inferior position"],
+                answer: 1,
+                explanation: "In anatomical terminology, 'lateral' means located further away from the midline (median plane), while 'medial' means located closer to it."
+            },
+            {
+                q: "The cells that form the myelin sheath in the peripheral nervous system are:",
+                options: ["Schwann cells", "Astrocytes", "Oligodendrocytes", "Ependymal cells", "Microglial cells"],
+                answer: 0,
+                explanation: "Schwann cells are responsible for producing the myelin sheath around axons in the Peripheral Nervous System (PNS). Oligodendrocytes perform this function in the Central Nervous System (CNS)."
+            },
+            {
+                q: "Which one of the following is not an example of hyaline cartilage?",
+                options: ["Thyroid cartilage", "Costal cartilages", "Nasal cartilage", "Articular surfaces of synovial joints", "Cartilage of external ear"],
+                answer: 4,
+                explanation: "The cartilage of the external ear (pinna) and the epiglottis are made of elastic cartilage, not hyaline cartilage. The others listed are all examples of hyaline cartilage."
+            },
+            {
+                q: "A 60-year-old diabetic patient is admitted to the nephrology ward... Which of the following types of epithelium forms the lining of the renal pelvis and calyces?",
+                options: ["Transitional epithelium", "Cuboidal epithelium", "Columnar epithelium", "Squamous epithelium"],
+                answer: 0,
+                explanation: "Transitional epithelium (also called urothelium) is specialized to stretch and line the urinary tract, including the renal pelvis, ureters, and urinary bladder."
+            },
+            {
+                q: "Which of the following types of cartilage is found in the articular surfaces of synovial joints?",
+                options: ["Hyaline cartilage", "Elastic cartilage", "Fibrocartilage", "Menisci"],
+                answer: 0,
+                explanation: "The articulating surfaces of most freely movable (synovial) joints are covered with a smooth layer of hyaline cartilage, which absorbs shock and reduces friction."
+            },
+            {
+                q: "Students of the first year discuss the skeletal system... Which of the following bones forms the neurocranium?",
+                options: ["Zygomatic bone", "Frontal bone", "Palatine bone", "Maxilla"],
+                answer: 1,
+                explanation: "The frontal bone protects the brain and is part of the neurocranium (braincase). The zygomatic, palatine, and maxilla are part of the viscerocranium (facial bones)."
+            },
+            {
+                q: "A 30-year-old male patient presents with dislocation of the superior radio-ulnar joint. Which of the following movements is compromised in this patient?",
+                options: ["Supination & pronation", "Flexion of forearm at elbow joint", "Extension of forearm at elbow joint", "Adduction of forearm at elbow joint"],
+                answer: 0,
+                explanation: "The superior and inferior radio-ulnar joints are pivot joints that allow the radius to rotate around the ulna, producing supination (palm up) and pronation (palm down)."
+            },
+            {
+                q: "During a cardiac catheterization procedure, a catheter is inserted up to the AORTA. The AORTA is an example of which of the following types of arteries?",
+                options: ["Muscular arteries", "Elastic arteries", "Terminal arterioles", "Meta-arterioles"],
+                answer: 1,
+                explanation: "The aorta and its major branches are elastic arteries (conducting arteries) because their tunica media contains abundant elastin fibers, allowing them to expand and recoil to withstand high blood pressure."
+            },
+            {
+                q: "A middle-aged woman underwent joint replacement surgery. The joint replaced was the largest compound joint in the body with condylar & saddle varieties. Which joint has these properties?",
+                options: ["Hip joint", "Elbow joint", "Knee joint", "Wrist joint", "Shoulder joint"],
+                answer: 2,
+                explanation: "The knee joint is the largest and most complex compound joint in the body. It consists of the articulation between the femur and tibia (condylar) and the femur and patella (saddle-like)."
+            },
+            {
+                q: "A physiotherapist is working on joint movements.
